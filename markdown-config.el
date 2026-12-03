@@ -12,6 +12,10 @@
   (setq markdown-command "pandoc -f gfm -t html")
   (add-to-list 'markdown-code-lang-modes '("quint" . quint-mode)))
 
+(use-package grip-mode
+  :after markdown-mode
+  :bind (:map markdown-mode-command-map ("g" . grip-mode)))
+
 (add-hook 'markdown-mode-hook 'markdown-toggle-markup-hiding)
 (add-hook 'markdown-mode-hook 'visual-line-mode)
 
